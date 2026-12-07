@@ -5,7 +5,7 @@ lua54 'yes'
 name 'XS-RestaurantSystem'
 author 'XyraL'
 description 'Restaurants, bars and cafes for Qbox and QBCore, built in game: registers, kitchen and pickup screens, cooking stations with minigames, and payments into the business account.'
-version '1.0.0'
+version '1.0.1'
 
 dependencies {
     'ox_lib',

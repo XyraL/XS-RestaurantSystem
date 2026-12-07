@@ -57,7 +57,7 @@ Everything is done by players. There are no NPC customers.
 Optional:
 
 - A target script (ox_target, qb-target, sleepless_interact, interact or qtarget). Without one, every point uses E prompts
-- A banking script with business accounts, so sales go somewhere: Renewed-Banking, qb-banking, okokBanking, tgg-banking, wasabi_banking, fd_banking or qb-management. The money goes into the account named after the business job. The order in server.cfg does not matter, and `/restaurantdiag` shows which one it found
+- A banking script with business accounts, so sales go somewhere: Renewed-Banking, qb-banking, okokBanking, tgg-banking, wasabi_banking, fd_banking, prism_banking or qb-management. The money goes into the account named after the business job. The order in server.cfg does not matter, and `/restaurantdiag` shows which one it found
 - [pma-voice](https://github.com/AvarianKnight/pma-voice) for the drive-thru intercom. Without it the drive-thru still works, they just talk by other means
 - A boss menu script (qbx_management or qb-management) for the office's boss menu button
 - A phone for the food app. Without one, players use `/food`
@@ -119,7 +119,7 @@ To let staff collect supplies, set the supply warehouse once on the builder's Ov
 | Frameworks | QBox, QBCore |
 | Inventories | ox_inventory, qb-inventory, qs-inventory, ps-inventory, codem-inventory, core_inventory |
 | Targets | ox_target, qb-target, sleepless_interact, interact, qtarget, or E prompts |
-| Banking | Renewed-Banking, qb-banking, okokBanking, tgg-banking, wasabi_banking, fd_banking, qb-management |
+| Banking | Renewed-Banking, qb-banking, okokBanking, tgg-banking, wasabi_banking, fd_banking, prism_banking, qb-management |
 | Phones | XS-Phone, lb-phone, qs-smartphone, qs-smartphone-pro, gksphone, okokPhone, yseries, plus texts on npwd, high-phone, roadphone, 17mov_Phone and qb-phone |
 | Boss menus | qbx_management, qb-management |
 

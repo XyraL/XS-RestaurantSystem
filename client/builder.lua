@@ -70,10 +70,15 @@ UI.Handle('b:place', function(p)
     local dock = p.kind == 'dock'
     local model = (not wall and p.model and p.model ~= '') and p.model or nil
     if dock then model = Config.Supply.van or 'mule' end
+    local existing = {}
+    for _, e in ipairs(type(p.existing) == 'table' and p.existing or {}) do
+        local pt = Util.Point(e)
+        if pt then existing[#existing + 1] = pt end
+    end
     show(false)
     local ok, at = pcall(Placement.Start, {
         label = p.label, mode = wall and 'wall' or 'point', width = tonumber(p.width) or 1.2, ratio = tonumber(p.ratio) or 0.5625,
-        previewModel = model, previewVehicle = dock or nil, origin = p.origin, existing = p.existing,
+        previewModel = model, previewVehicle = dock or nil, origin = Util.Point(p.origin), existing = existing,
         allowNoProp = model ~= nil and not dock, noProp = p.noProp == true,
     })
     show(true)

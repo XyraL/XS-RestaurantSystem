@@ -3,7 +3,7 @@ Banking = { name = nil }
 if not IsDuplicityVersion() or not Config then return end
 
 local SUPPORTED = {
-    'Renewed-Banking', 'qb-banking', 'okokBanking', 'tgg-banking', 'wasabi_banking', 'fd_banking', 'qb-management',
+    'Renewed-Banking', 'qb-banking', 'okokBanking', 'tgg-banking', 'wasabi_banking', 'fd_banking', 'prism_banking', 'qb-management',
 }
 
 Banking.supported = SUPPORTED
@@ -79,6 +79,9 @@ function Banking.Deposit(name, amount, note)
             return exports.wasabi_banking:AddMoney('society', name, amount)
         elseif Banking.name == 'fd_banking' then
             return exports.fd_banking:AddMoney(name, amount)
+        elseif Banking.name == 'prism_banking' then
+            exports.prism_banking:AddSocietyMoney(name, amount)
+            return true
         elseif Banking.name == 'qb-management' then
             return exports['qb-management']:AddMoney(name, amount)
         end
@@ -112,6 +115,11 @@ function Banking.Withdraw(name, amount, note)
             return exports.wasabi_banking:RemoveMoney('society', name, amount)
         elseif Banking.name == 'fd_banking' then
             return exports.fd_banking:RemoveMoney(name, amount)
+        elseif Banking.name == 'prism_banking' then
+            local have = tonumber(exports.prism_banking:GetSocietyBalance(name))
+            if not have or have < amount then return false end
+            exports.prism_banking:RemoveSocietyMoney(name, amount)
+            return true
         elseif Banking.name == 'qb-management' then
             return exports['qb-management']:RemoveMoney(name, amount)
         end
@@ -140,6 +148,8 @@ function Banking.Balance(name)
             local acc = exports.fd_banking:GetAccount(name)
             if type(acc) == 'table' then return acc.balance or acc.amount end
             return acc
+        elseif Banking.name == 'prism_banking' then
+            return exports.prism_banking:GetSocietyBalance(name)
         elseif Banking.name == 'qb-management' then
             return exports['qb-management']:GetAccount(name)
         end

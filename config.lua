@@ -7,7 +7,7 @@ Config.Bridges = {
     framework = 'auto', -- 'auto' | 'qbox' | 'qbcore'
     inventory = 'auto', -- 'auto' | 'ox_inventory' | 'qb-inventory' | 'qs-inventory' | 'ps-inventory' | 'codem-inventory' | 'core_inventory'
     target = 'auto',    -- 'auto' | 'ox_target' | 'qb-target' | 'sleepless_interact' | 'interact' | 'qtarget' | 'none' (E prompts)
-    banking = 'auto',   -- 'auto' | 'Renewed-Banking' | 'qb-banking' | 'okokBanking' | 'tgg-banking' | 'wasabi_banking' | 'fd_banking' | 'qb-management' | 'none'
+    banking = 'auto',   -- 'auto' | 'Renewed-Banking' | 'qb-banking' | 'okokBanking' | 'tgg-banking' | 'wasabi_banking' | 'fd_banking' | 'prism_banking' | 'qb-management' | 'none'
     phone = 'auto',     -- 'auto' | 'XS-Phone' | 'lb-phone' | 'qs-smartphone-pro' | 'qs-smartphone' | 'gksphone' | 'okokPhone' | 'yseries' | 'none'
     bossmenu = 'auto',  -- 'auto' | 'qbx_management' | 'qb-management' | 'none'
 }

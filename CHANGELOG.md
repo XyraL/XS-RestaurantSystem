@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1]
+
+- Fixed a builder error when placing something
+- Works with PRISM Banking
+
+Replace everything except your config.lua. No SQL to run.
+
 ## [1.0.0]
 
 The first release, as a beta.

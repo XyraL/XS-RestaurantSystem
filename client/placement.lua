@@ -60,7 +60,9 @@ end
 local function drawExisting()
     if (Config.Builder or {}).showExisting == false then return end
     for _, p in ipairs(opts.existing or {}) do
-        DrawMarker(28, p.x, p.y, p.z + 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.18, 0.18, 0.18, 120, 160, 140, 110, false, false, 2, false)
+        if tonumber(p.x) and tonumber(p.y) and tonumber(p.z) then
+            DrawMarker(28, p.x, p.y, p.z + 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.18, 0.18, 0.18, 120, 160, 140, 110, false, false, 2, false)
+        end
     end
 end
 
